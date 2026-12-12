@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { supabase } from "@/lib/supabase";
 
 export async function POST(request: Request) {
   try {
@@ -33,6 +34,35 @@ export async function POST(request: Request) {
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const fileName = `${Date.now()}-${safeName}`;
+
+    // 1. Prefer Supabase Storage (`tumu-media` bucket) when configured
+    if (supabase) {
+      try {
+        const storagePath = `uploads/${fileName}`;
+        const { error: uploadError } = await supabase.storage
+          .from("tumu-media")
+          .upload(storagePath, buffer, {
+            contentType: file.type,
+            upsert: false,
+          });
+
+        if (!uploadError) {
+          const { data: publicData } = supabase.storage
+            .from("tumu-media")
+            .getPublicUrl(storagePath);
+          if (publicData?.publicUrl) {
+            return NextResponse.json({
+              success: true,
+              url: publicData.publicUrl,
+            });
+          }
+        }
+      } catch {
+        // Bucket may not exist yet; fall back to local FS / base64
+      }
+    }
+
+    // 2. Local filesystem fallback (dev)
     const uploadDir = path.join(process.cwd(), "public/images/tumu/uploads");
     const filePath = path.join(uploadDir, fileName);
 
@@ -46,7 +76,7 @@ export async function POST(request: Request) {
         url: `/images/tumu/uploads/${fileName}`,
       });
     } catch {
-      // Fallback for read-only serverless environments (e.g. Vercel)
+      // 3. Base64 fallback for read-only serverless environments (e.g. Vercel)
       const base64 = buffer.toString("base64");
       return NextResponse.json({
         success: true,
@@ -61,4 +91,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

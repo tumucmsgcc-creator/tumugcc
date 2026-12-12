@@ -14,7 +14,7 @@ interface CreamFilling {
   id: string;
   number: string;
   name: string;
-  collection: "Classic Collection" | "Signature Creations" | "Artisan Selection" | "Indian Inspirations";
+  collection: "Classic Collection" | "Signature Creations" | "Artisan Selection" | "The Arabian Collection" | "Desi Inspirations";
   description: string;
   swatchHex: string;
   highlightHex: string;
@@ -25,7 +25,7 @@ interface CreamFilling {
 }
 
 interface CreamCollectionGroup {
-  id: "Classic Collection" | "Signature Creations" | "Artisan Selection" | "Indian Inspirations";
+  id: "Classic Collection" | "Signature Creations" | "Artisan Selection" | "The Arabian Collection" | "Desi Inspirations";
   title: string;
   subtitle: string;
   countBadge: string;
@@ -33,11 +33,12 @@ interface CreamCollectionGroup {
 }
 
 const CREAM_COLLECTIONS = [
-  { id: "ALL", label: "All Flavours", count: 25 },
+  { id: "ALL", label: "All Flavours", count: 34 },
   { id: "Classic Collection", label: "Classic", count: 6 },
   { id: "Signature Creations", label: "Signature", count: 9 },
-  { id: "Artisan Selection", label: "Artisan", count: 6 },
-  { id: "Indian Inspirations", label: "Indian", count: 4 },
+  { id: "Artisan Selection", label: "Artisan", count: 5 },
+  { id: "The Arabian Collection", label: "Arabian", count: 7 },
+  { id: "Desi Inspirations", label: "Desi", count: 7 },
 ];
 
 const CREAM_FILLINGS: CreamFilling[] = [
@@ -240,7 +241,7 @@ const CREAM_FILLINGS: CreamFilling[] = [
     tag: "Indulgent"
   },
 
-  // ── ARTISAN SELECTION (6) ──
+  // ── ARTISAN SELECTION (5) ──
   {
     id: "pistachio-kunafa",
     number: "16",
@@ -268,21 +269,8 @@ const CREAM_FILLINGS: CreamFilling[] = [
     tag: "Artisan"
   },
   {
-    id: "omani-halwa",
-    number: "18",
-    name: "Omani Halwa",
-    collection: "Artisan Selection",
-    description: "Traditional Gulf spices with rosewater, saffron, and caramelized cardamom.",
-    swatchHex: "#934E24",
-    highlightHex: "#C87A4B",
-    shadowHex: "#5F2E10",
-    flavorProfile: "Gulf Spices • Rosewater & Saffron",
-    bestShellPairing: "Tokyo Vanilla Cloud",
-    tag: "Heritage"
-  },
-  {
     id: "kyoto-matcha",
-    number: "19",
+    number: "18",
     name: "Kyoto Matcha",
     collection: "Artisan Selection",
     description: "First-harvest ceremonial Uji green tea from Kyoto with deep umami sweetness.",
@@ -295,7 +283,7 @@ const CREAM_FILLINGS: CreamFilling[] = [
   },
   {
     id: "ferrero-rocher",
-    number: "20",
+    number: "19",
     name: "Ferrero Rocher",
     collection: "Artisan Selection",
     description: "Whole roasted hazelnuts, wafer crisp, and velvety chocolate praline.",
@@ -308,7 +296,7 @@ const CREAM_FILLINGS: CreamFilling[] = [
   },
   {
     id: "raffaello-coconut",
-    number: "21",
+    number: "20",
     name: "Raffaello Coconut",
     collection: "Artisan Selection",
     description: "Silky white chocolate almond cream rolled in fine toasted coconut snow.",
@@ -320,12 +308,105 @@ const CREAM_FILLINGS: CreamFilling[] = [
     tag: "Delicate"
   },
 
-  // ── INDIAN INSPIRATIONS (4) ──
+  // ── THE ARABIAN COLLECTION (7) ──
+  {
+    id: "bahrain-halwa",
+    number: "21",
+    name: "Bahrain Halwa",
+    collection: "The Arabian Collection",
+    description: "Warm spiced Bahraini halwa infused with saffron, cardamom, and toasted nuts.",
+    swatchHex: "#A64B2A",
+    highlightHex: "#D67754",
+    shadowHex: "#6E2B13",
+    flavorProfile: "Saffron • Cardamom • Warm Spices",
+    bestShellPairing: "Tokyo Vanilla Cloud",
+    tag: "Heritage"
+  },
+  {
+    id: "omani-halwa",
+    number: "22",
+    name: "Omani Halwa",
+    collection: "The Arabian Collection",
+    description: "Traditional Gulf spices with rosewater, saffron, and caramelized cardamom.",
+    swatchHex: "#934E24",
+    highlightHex: "#C87A4B",
+    shadowHex: "#5F2E10",
+    flavorProfile: "Gulf Spices • Rosewater & Saffron",
+    bestShellPairing: "Tokyo Vanilla Cloud",
+    tag: "Heritage"
+  },
+  {
+    id: "emirati-karak",
+    number: "23",
+    name: "Emirati Karak",
+    collection: "The Arabian Collection",
+    description: "Velvety spiced chai cream brewed with cardamom, black tea, and evaporated milk.",
+    swatchHex: "#C48A5A",
+    highlightHex: "#EAB88E",
+    shadowHex: "#87562E",
+    flavorProfile: "Spiced Chai • Cardamom Milk",
+    bestShellPairing: "Biscoff Velvet",
+    tag: "Local Favourite"
+  },
+  {
+    id: "dhibs-and-asal",
+    number: "24",
+    name: "Dhibs & Asal",
+    collection: "The Arabian Collection",
+    description: "Rich Emirati date syrup swirled with golden wildflower honey into silky cream.",
+    swatchHex: "#7A451D",
+    highlightHex: "#AC6F40",
+    shadowHex: "#492409",
+    flavorProfile: "Date Syrup • Wildflower Honey",
+    bestShellPairing: "Tokyo Vanilla Cloud",
+    tag: "Artisan"
+  },
+  {
+    id: "rose-pistachio",
+    number: "25",
+    name: "Rose Pistachio",
+    collection: "The Arabian Collection",
+    description: "Fragrant Damask rose cream studded with roasted green pistachio nibs.",
+    swatchHex: "#D97B93",
+    highlightHex: "#F7B3C5",
+    shadowHex: "#9E4960",
+    flavorProfile: "Damask Rose • Roasted Pistachio",
+    bestShellPairing: "Pistachio Royale",
+    tag: "Floral"
+  },
+  {
+    id: "luqaimat-dhibs",
+    number: "26",
+    name: "Luqaimat Dhibs",
+    collection: "The Arabian Collection",
+    description: "Golden crispy dumpling-inspired cream glazed with aromatic date molasses and sesame.",
+    swatchHex: "#B56A24",
+    highlightHex: "#E49B54",
+    shadowHex: "#79400B",
+    flavorProfile: "Date Molasses • Toasted Sesame",
+    bestShellPairing: "Biscoff Velvet",
+    tag: "Signature"
+  },
+  {
+    id: "saudi-qahwa",
+    number: "27",
+    name: "Saudi Qahwa",
+    collection: "The Arabian Collection",
+    description: "Lightly roasted Arabic coffee infused with green cardamom and saffron threads.",
+    swatchHex: "#9A7B4F",
+    highlightHex: "#C9AA7E",
+    shadowHex: "#624A28",
+    flavorProfile: "Arabic Coffee • Green Cardamom",
+    bestShellPairing: "Dolce Tiramisu",
+    tag: "Authentic"
+  },
+
+  // ── DESI INSPIRATIONS (7) ──
   {
     id: "banarasi-paan",
-    number: "22",
+    number: "28",
     name: "Banarasi Paan",
-    collection: "Indian Inspirations",
+    collection: "Desi Inspirations",
     description: "Fragrant sweet betel leaf infused with gulkand rose jam and exotic spices.",
     swatchHex: "#306B48",
     highlightHex: "#5C9F78",
@@ -336,9 +417,9 @@ const CREAM_FILLINGS: CreamFilling[] = [
   },
   {
     id: "gulab-jamun",
-    number: "23",
+    number: "29",
     name: "Gulab Jamun",
-    collection: "Indian Inspirations",
+    collection: "Desi Inspirations",
     description: "Warm cardamom-infused mawa cream with sweet rose syrup drizzle notes.",
     swatchHex: "#8B4520",
     highlightHex: "#BD6E44",
@@ -349,9 +430,9 @@ const CREAM_FILLINGS: CreamFilling[] = [
   },
   {
     id: "kesar-pista-royale",
-    number: "24",
+    number: "30",
     name: "Kesar Pista Royale",
-    collection: "Indian Inspirations",
+    collection: "Desi Inspirations",
     description: "Royal Kashmiri saffron strands steeped in rich cream with crushed pistachios.",
     swatchHex: "#E28E14",
     highlightHex: "#FFBF59",
@@ -362,9 +443,9 @@ const CREAM_FILLINGS: CreamFilling[] = [
   },
   {
     id: "madras-filter-coffee",
-    number: "25",
+    number: "31",
     name: "Madras Filter Coffee",
-    collection: "Indian Inspirations",
+    collection: "Desi Inspirations",
     description: "Authentic South Indian dark chicory roasted brew whipped into coffee cream.",
     swatchHex: "#503322",
     highlightHex: "#7F5841",
@@ -372,6 +453,45 @@ const CREAM_FILLINGS: CreamFilling[] = [
     flavorProfile: "South Indian Dark Chicory",
     bestShellPairing: "Dolce Tiramisu",
     tag: "Artisanal Brew"
+  },
+  {
+    id: "nawabi-falooda",
+    number: "32",
+    name: "Nawabi Falooda",
+    collection: "Desi Inspirations",
+    description: "Silky rose-milk cream layered with sweet basil seed and royal kulfi notes.",
+    swatchHex: "#E882A4",
+    highlightHex: "#FFB8CF",
+    shadowHex: "#B04E70",
+    flavorProfile: "Rose Milk • Royal Kulfi",
+    bestShellPairing: "Strawberry Crush",
+    tag: "Royal"
+  },
+  {
+    id: "kashmiri-kahwa",
+    number: "33",
+    name: "Kashmiri Kahwa",
+    collection: "Desi Inspirations",
+    description: "Aromatic green tea infused with saffron, cinnamon, cardamom, and crushed almonds.",
+    swatchHex: "#C9963B",
+    highlightHex: "#F4C66E",
+    shadowHex: "#8C6118",
+    flavorProfile: "Saffron Tea • Cinnamon & Almond",
+    bestShellPairing: "Tokyo Vanilla Cloud",
+    tag: "Spiced"
+  },
+  {
+    id: "kerala-palada-payasam",
+    number: "34",
+    name: "Kerala Palada Payasam",
+    collection: "Desi Inspirations",
+    description: "Slow-simmered caramelized milk pudding cream with delicate cardamom warmth.",
+    swatchHex: "#DFB88C",
+    highlightHex: "#FBE0C0",
+    shadowHex: "#A67E53",
+    flavorProfile: "Caramelized Milk • Cardamom",
+    bestShellPairing: "Tokyo Vanilla Cloud",
+    tag: "Heritage"
   }
 ];
 
@@ -393,16 +513,23 @@ const CREAM_COLLECTION_GROUPS: CreamCollectionGroup[] = [
   {
     id: "Artisan Selection",
     title: "ARTISAN SELECTION",
-    subtitle: "Middle Eastern Luxury & Kyoto Botanicals",
-    countBadge: "6 Flavours",
+    subtitle: "Specialty Nuts, Truffles & Kyoto Botanicals",
+    countBadge: "5 Flavours",
     items: CREAM_FILLINGS.filter((f) => f.collection === "Artisan Selection"),
   },
   {
-    id: "Indian Inspirations",
-    title: "INDIAN INSPIRATIONS",
+    id: "The Arabian Collection",
+    title: "THE ARABIAN COLLECTION",
+    subtitle: "Middle Eastern Heritage, Karak & Date Delicacies",
+    countBadge: "7 Flavours",
+    items: CREAM_FILLINGS.filter((f) => f.collection === "The Arabian Collection"),
+  },
+  {
+    id: "Desi Inspirations",
+    title: "DESI INSPIRATIONS",
     subtitle: "Royal Saffron, Aromatic Rose & Heritage Sweets",
-    countBadge: "4 Flavours",
-    items: CREAM_FILLINGS.filter((f) => f.collection === "Indian Inspirations"),
+    countBadge: "7 Flavours",
+    items: CREAM_FILLINGS.filter((f) => f.collection === "Desi Inspirations"),
   },
 ];
 
@@ -452,7 +579,7 @@ const COLLECTIONS_DATA = [
     id: "artisan",
     title: "ARTISAN SELECTION",
     badge: "CRISP & CREAM",
-    count: "06 Flavours",
+    count: "05 Flavours",
     titleColor: "text-[#B4F7C3]",
     bgGradient: "bg-gradient-to-br from-[#235C33] via-[#1C4B29] to-[#143B1F]",
     badgeBg: "bg-[#D4F7DC]",
@@ -461,19 +588,38 @@ const COLLECTIONS_DATA = [
     items: [
       { name: "Pistachio Kunafa", desc: "Crispy butter-toasted kataifi kunafa layered with emerald pistachio cream." },
       { name: "Persian Pistachio", desc: "Rare aromatic Persian green pistachios with delicate floral undertones." },
-      { name: "Omani Halwa", desc: "Traditional Gulf spices with rosewater, saffron, and caramelized cardamom." },
       { name: "Kyoto Matcha", desc: "First-harvest ceremonial Uji green tea from Kyoto with deep umami sweetness." },
       { name: "Ferrero Rocher", desc: "Whole roasted hazelnuts, wafer crisp, and velvety chocolate praline." },
       { name: "Raffaello Coconut", desc: "Silky white chocolate almond cream rolled in fine toasted coconut snow." }
     ]
   },
   {
-    id: "indian",
-    title: "INDIAN INSPIRATIONS",
+    id: "arabian",
+    title: "THE ARABIAN COLLECTION",
     badge: "CRISP & CREAM",
-    count: "04 Flavours",
+    count: "07 Flavours",
     titleColor: "text-[#FFFFFF]",
-    bgGradient: "bg-gradient-to-br from-[#C8851B] via-[#AE7213] to-[#8E5B0B]",
+    bgGradient: "bg-[#3B97CA]",
+    badgeBg: "bg-[#E0F2FE]",
+    badgeText: "text-[#0C4A6E]",
+    dot: "#FDE67B",
+    items: [
+      { name: "Bahrain Halwa", desc: "Warm spiced Bahraini halwa infused with saffron, cardamom, and toasted nuts." },
+      { name: "Omani Halwa", desc: "Traditional Gulf spices with rosewater, saffron, and caramelized cardamom." },
+      { name: "Emirati Karak", desc: "Velvety spiced chai cream brewed with cardamom, black tea, and evaporated milk." },
+      { name: "Dhibs & Asal", desc: "Rich Emirati date syrup swirled with golden wildflower honey into silky cream." },
+      { name: "Rose Pistachio", desc: "Fragrant Damask rose cream studded with roasted green pistachio nibs." },
+      { name: "Luqaimat Dhibs", desc: "Golden crispy dumpling-inspired cream glazed with aromatic date molasses and sesame." },
+      { name: "Saudi Qahwa", desc: "Lightly roasted Arabic coffee infused with green cardamom and saffron threads." }
+    ]
+  },
+  {
+    id: "desi",
+    title: "DESI INSPIRATIONS",
+    badge: "CRISP & CREAM",
+    count: "07 Flavours",
+    titleColor: "text-[#FFFFFF]",
+    bgGradient: "bg-[#5CBEB3]",
     badgeBg: "bg-[#FEF08A]",
     badgeText: "text-[#4A2E03]",
     dot: "#FACC15",
@@ -481,7 +627,10 @@ const COLLECTIONS_DATA = [
       { name: "Banarasi Paan", desc: "Fragrant sweet betel leaf infused with gulkand rose jam and exotic spices." },
       { name: "Gulab Jamun", desc: "Warm cardamom-infused mawa cream with sweet rose syrup drizzle notes." },
       { name: "Kesar Pista Royale", desc: "Royal Kashmiri saffron strands steeped in rich cream with crushed pistachios." },
-      { name: "Madras Filter Coffee", desc: "Authentic South Indian dark chicory roasted brew whipped into coffee cream." }
+      { name: "Madras Filter Coffee", desc: "Authentic South Indian dark chicory roasted brew whipped into coffee cream." },
+      { name: "Nawabi Falooda", desc: "Silky rose-milk cream layered with sweet basil seed and royal kulfi notes." },
+      { name: "Kashmiri Kahwa", desc: "Aromatic green tea infused with saffron, cinnamon, cardamom, and crushed almonds." },
+      { name: "Kerala Palada Payasam", desc: "Slow-simmered caramelized milk pudding cream with delicate cardamom warmth." }
     ]
   }
 ];
@@ -606,7 +755,7 @@ export default function FlavoursClient() {
           </h1>
           <p className="text-base sm:text-lg lg:text-xl text-[#162B3A]/85 max-w-3xl mx-auto font-medium leading-relaxed">
             {(() => {
-              const desc = fp.description || "Discover the perfect bite with TUMU! Enjoy 8 classic flavours of crunchy outer layers paired with 25 delicious flavours of chilled cream filling. With so many exciting combinations to choose from, there’s a flavour for everyone!";
+              const desc = fp.description || "Discover the perfect bite with TUMU! Enjoy 8 classic flavours of crunchy outer layers paired with 34 delicious flavours of chilled cream filling. With so many exciting combinations to choose from, there’s a flavour for everyone!";
               const match = desc.match(/^(Discover the perfect bite.*?)(Enjoy 8.*)$/i);
               if (match) {
                 return (
@@ -677,7 +826,7 @@ export default function FlavoursClient() {
         <section className="mt-20 sm:mt-28 pt-4 sm:pt-8 pb-12">
           <div className="rounded-[32px] sm:rounded-[52px] bg-[#DB3E59] text-white p-6 sm:p-10 lg:p-14 shadow-2xl relative overflow-hidden">
             
-            {/* Top Header Row: Title Left + 25 Unique Fillings Badge Right */}
+            {/* Top Header Row: Title Left + 34 Unique Fillings Badge Right */}
             <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
               <div>
                 <h2 className="font-heading text-3xl sm:text-5xl lg:text-[54px] text-white leading-[0.96] tracking-tight uppercase">
@@ -688,10 +837,10 @@ export default function FlavoursClient() {
                 </p>
               </div>
 
-              {/* Pastel Yellow 25 Unique Fillings Badge */}
+              {/* Pastel Yellow 34 Unique Fillings Badge */}
               <div className="bg-[#FDE67B] rounded-2xl px-7 py-4 sm:px-9 sm:py-5 text-center shadow-lg shrink-0 self-start md:self-end">
                 <span className="font-heading text-4xl sm:text-5xl text-[#DB3E59] leading-none block">
-                  {fp.creamCount || "25"}
+                  {fp.creamCount || "34"}
                 </span>
                 <span className="font-sans font-black text-[10px] sm:text-xs tracking-[0.15em] uppercase text-[#162B3A] mt-1 block">
                   {fp.creamCountLabel || "UNIQUE FILLINGS"}
@@ -702,21 +851,24 @@ export default function FlavoursClient() {
             {/* Centerpiece: Scroll-Animated Sliced TUMU Pastry Stick */}
             <AnimatedCutStick />
 
-            {/* 2x2 Collection Cards Grid */}
+            {/* Collection Cards Grid */}
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
               {((fp.collections && Array.isArray(fp.collections) && fp.collections.length > 0)
                 ? fp.collections
                 : COLLECTIONS_DATA
               ).map((col: any, idx: number) => {
-                const isTealHighlight = idx === 3;
+                const variant = col.card_variant;
+                const isBlueHighlight = variant === "blue" || (!variant && (col.id === "arabian" || idx === 3));
+                const isTealHighlight = variant === "teal" || (!variant && (col.id === "desi" || col.id === "indian" || idx === 4));
+                const cardStyle = isBlueHighlight
+                  ? "bg-[#3B97CA] border border-[#3B97CA] shadow-xl"
+                  : isTealHighlight
+                  ? "bg-[#5CBEB3] border border-[#5CBEB3] shadow-xl"
+                  : "bg-white/[0.12] border border-white/35 shadow-lg backdrop-blur-sm";
                 return (
                   <div
                     key={col.id}
-                    className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
-                      isTealHighlight
-                        ? "bg-[#28B4AB] border border-[#28B4AB] shadow-xl"
-                        : "bg-white/[0.12] border border-white/35 shadow-lg backdrop-blur-sm"
-                    }`}
+                    className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${cardStyle}`}
                   >
                     <div>
                       {/* Card Header */}

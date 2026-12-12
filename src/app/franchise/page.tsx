@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PillButton from "@/components/PillButton";
 import { getSiteContent } from "@/lib/cms";
+import { submitInquiry } from "@/lib/supabase";
 import {
   Gem,
   Heart,
@@ -178,8 +179,17 @@ export default function FranchisePage() {
     }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    await submitInquiry({
+      type: "franchise",
+      name: formData.contactPerson,
+      company: formData.company,
+      phone: formData.contactNumber,
+      email: formData.email,
+      interest_or_format: formData.format,
+      message: formData.comments,
+    });
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

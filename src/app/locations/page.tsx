@@ -1,30 +1,33 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/cms";
 import LocationsClient from "./LocationsClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tumu.ae";
 
-export const metadata: Metadata = {
-  title: "Store Locations | Japanese Dessert Shop Dubai & UAE",
-  description:
-    "Find your nearest TUMU Japanese dessert shop in Dubai and UAE. Visit our kiosks and boutiques for freshly baked crispy cream-filled desserts piped to order.",
-  keywords: [
-    "Japanese dessert shop Dubai",
-    "Japanese desserts in UAE",
-    "Crispy cream-filled desserts",
-    "Dubai dessert cafes",
-    "TUMU locations UAE",
-    "matcha dessert shop Dubai",
-  ],
-  alternates: {
-    canonical: "/locations",
-  },
-  openGraph: {
-    title: "Store Locations | TUMU UAE - Japanese Dessert Shop Dubai",
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("/locations", {
+    title: "Store Locations | Japanese Dessert Shop Dubai & UAE",
     description:
-      "Find TUMU dessert shops across Dubai & UAE. Freshly baked crispy cream dessert sticks with interactive Google Maps navigation.",
-    url: `${siteUrl}/locations`,
-  },
-};
+      "Find your nearest TUMU Japanese dessert shop in Dubai and UAE. Visit our kiosks and boutiques for freshly baked crispy cream-filled desserts piped to order.",
+    keywords: [
+      "Japanese dessert shop Dubai",
+      "Japanese desserts in UAE",
+      "Crispy cream-filled desserts",
+      "Dubai dessert cafes",
+      "TUMU locations UAE",
+      "matcha dessert shop Dubai",
+    ],
+    alternates: {
+      canonical: "/locations",
+    },
+    openGraph: {
+      title: "Store Locations | TUMU UAE - Japanese Dessert Shop Dubai",
+      description:
+        "Find TUMU dessert shops across Dubai & UAE. Freshly baked crispy cream dessert sticks with interactive Google Maps navigation.",
+      url: `${siteUrl}/locations`,
+    },
+  });
+}
 
 export default function LocationsPage() {
   const localBusinessSchema = {

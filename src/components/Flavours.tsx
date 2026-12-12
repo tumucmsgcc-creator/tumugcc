@@ -26,7 +26,7 @@ export default function Flavours() {
     headingLine1: "CRUSTÉ FLAVOURS",
     subheading: "EXPLORE TUMU’S SIGNATURE CRISPY SHELL FLAVOURS",
     headingLine2: "",
-    description: "8 Signature Outer Crust Flavors. 25 Flavorful Fillings. Endless Combinations",
+    description: "8 Signature Outer Crust Flavors. 34 Flavorful Fillings. Endless Combinations",
     btnText: "MORE FLAVOURS",
     btnLink: "/flavours"
   };
@@ -77,7 +77,7 @@ export default function Flavours() {
           {/* 3. Tagline directly underneath heading */}
           <div className="mt-2 sm:mt-2.5">
             <p className="font-heading text-[16px] xs:text-[18px] sm:text-[22px] lg:text-[24px] text-white/95 uppercase tracking-wide">
-              {content?.home?.flavoursSection?.description || "8 Signature Outer Crust Flavors. 25 Flavorful Fillings. Endless Combinations"}
+              {content?.home?.flavoursSection?.description || "8 Signature Outer Crust Flavors. 34 Flavorful Fillings. Endless Combinations"}
             </p>
           </div>
 

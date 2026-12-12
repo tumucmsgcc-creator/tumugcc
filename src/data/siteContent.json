@@ -68,7 +68,7 @@
       "headingLine1": "CRUSTÉ FLAVOURS",
       "subheading": "EXPLORE TUMU’S SIGNATURE CRISPY SHELL FLAVOURS",
       "headingLine2": "",
-      "description": "8 Signature Outer Crust Flavors. 25 Flavorful Fillings. Endless Combinations",
+      "description": "8 Signature Outer Crust Flavors. 34 Flavorful Fillings. Endless Combinations",
       "btnText": "MORE FLAVOURS",
       "btnLink": "/flavours"
     },
@@ -125,15 +125,378 @@
   "flavoursPage": {
     "eyebrow": "",
     "heading": "SO MANY FLAVOURS WHAT'S YOUR PICK?",
-    "description": "Discover the perfect bite with TUMU! Enjoy 8 classic flavours of crunchy outer layers paired with 25 delicious flavours of chilled cream filling. With so many exciting combinations to choose from, there’s a flavour for everyone!",
+    "description": "Discover the perfect bite with TUMU! Enjoy 8 classic flavours of crunchy outer layers paired with 34 delicious flavours of chilled cream filling. With so many exciting combinations to choose from, there’s a flavour for everyone!",
     "crustHeading": "CRUSTÉ FLAVOURS",
     "crustSubheading": "EXPLORE TUMU'S SIGNATURE CRISPY SHELL FLAVOURS",
     "creamHeadingLine1": "CREAM FILLING",
     "creamHeadingLine2": "FLAVOURS",
     "creamSubheading": "CREAM FILLINGS MADE WITH JAPANESE IMPORTS BLENDED WITH PREMIUM LOCAL INGREDIENTS",
-    "creamCount": "25",
+    "creamCount": "34",
     "creamCountLabel": "UNIQUE FILLINGS",
     "creamSignoff": "All the way from Japan",
+    "collections": [
+      {
+        "id": "classic",
+        "title": "CLASSIC COLLECTION",
+        "subtitle": "Timeless Japanese & European Creams",
+        "card_variant": "translucent",
+        "bg_color": "",
+        "display_order": 1,
+        "is_active": true,
+        "items": [
+          {
+            "id": "original-custard",
+            "collection_id": "classic",
+            "name": "Original Custard",
+            "description": "Golden Japanese custard cream with a velvety, comforting finish.",
+            "swatch_hex": "#F7C844",
+            "display_order": 1,
+            "is_active": true
+          },
+          {
+            "id": "madagascar-vanilla",
+            "collection_id": "classic",
+            "name": "Madagascar Vanilla",
+            "description": "Rich Hokkaido cream infused with aromatic Madagascar bourbon vanilla beans.",
+            "swatch_hex": "#F2E7D0",
+            "display_order": 2,
+            "is_active": true
+          },
+          {
+            "id": "belgian-chocolate",
+            "collection_id": "classic",
+            "name": "Belgian Chocolate",
+            "description": "Silky whipped cream folded with melted single-origin Belgian cocoa.",
+            "swatch_hex": "#5E3A24",
+            "display_order": 3,
+            "is_active": true
+          },
+          {
+            "id": "strawberry-cream",
+            "collection_id": "classic",
+            "name": "Strawberry Cream",
+            "description": "Sweet, tangy Japanese strawberry puree swirled into cloud-soft cream.",
+            "swatch_hex": "#F27A9B",
+            "display_order": 4,
+            "is_active": true
+          },
+          {
+            "id": "sea-salt-caramel",
+            "collection_id": "classic",
+            "name": "Sea Salt Caramel",
+            "description": "Slow-simmered buttery caramel balanced with sea salt flakes.",
+            "swatch_hex": "#C87A28",
+            "display_order": 5,
+            "is_active": true
+          },
+          {
+            "id": "pistachio-praline",
+            "collection_id": "classic",
+            "name": "Pistachio Praline",
+            "description": "Roasted Mediterranean pistachios stone-ground into a nutty, smooth paste.",
+            "swatch_hex": "#8CAE68",
+            "display_order": 6,
+            "is_active": true
+          }
+        ]
+      },
+      {
+        "id": "signature",
+        "title": "SIGNATURE CREATIONS",
+        "subtitle": "Decadent & Globally Celebrated Recipes",
+        "card_variant": "translucent",
+        "bg_color": "",
+        "display_order": 2,
+        "is_active": true,
+        "items": [
+          {
+            "id": "dark-cacao",
+            "collection_id": "signature",
+            "name": "Dark Cacao",
+            "description": "Intense 70% bittersweet dark cocoa cream for deep chocolate lovers.",
+            "swatch_hex": "#301E17",
+            "display_order": 1,
+            "is_active": true
+          },
+          {
+            "id": "lotus-biscoff-crumble",
+            "collection_id": "signature",
+            "name": "Lotus Biscoff Crumble",
+            "description": "Spiced Belgian caramelized biscuit cream with crunchy cookie crumbles.",
+            "swatch_hex": "#B86227",
+            "display_order": 2,
+            "is_active": true
+          },
+          {
+            "id": "lotus-caramel",
+            "collection_id": "signature",
+            "name": "Lotus Caramel",
+            "description": "Decadent fusion of Biscoff spread and golden cooked caramel ribbons.",
+            "swatch_hex": "#B25B1F",
+            "display_order": 3,
+            "is_active": true
+          },
+          {
+            "id": "tiramisu-italiano",
+            "collection_id": "signature",
+            "name": "Tiramisu Italiano",
+            "description": "Espresso-soaked savoiardi flavor with sweet Italian mascarpone cream.",
+            "swatch_hex": "#6E5039",
+            "display_order": 4,
+            "is_active": true
+          },
+          {
+            "id": "hazelnut-dulcey",
+            "collection_id": "signature",
+            "name": "Hazelnut Dulcey",
+            "description": "Roasted Piedmont hazelnuts blended with toasted blonde chocolate cream.",
+            "swatch_hex": "#AF7744",
+            "display_order": 5,
+            "is_active": true
+          },
+          {
+            "id": "alphonso-mango",
+            "collection_id": "signature",
+            "name": "Alphonso Mango",
+            "description": "Sun-ripened Ratnagiri Alphonso mango nectar whipped into silky cream.",
+            "swatch_hex": "#FFAA1D",
+            "display_order": 6,
+            "is_active": true
+          },
+          {
+            "id": "nutella-supreme",
+            "collection_id": "signature",
+            "name": "Nutella Supreme",
+            "description": "Generously loaded roasted hazelnut and cocoa spread folded into filling.",
+            "swatch_hex": "#4E2A1E",
+            "display_order": 7,
+            "is_active": true
+          },
+          {
+            "id": "kinder-bueno-bliss",
+            "collection_id": "signature",
+            "name": "Kinder Bueno Bliss",
+            "description": "Crispy wafer and creamy hazelnut milk chocolate filling.",
+            "swatch_hex": "#B67E56",
+            "display_order": 8,
+            "is_active": true
+          },
+          {
+            "id": "snickers-temptation",
+            "collection_id": "signature",
+            "name": "Snickers Temptation",
+            "description": "Roasted crunchy peanuts, gooey caramel, and milk chocolate dream.",
+            "swatch_hex": "#472818",
+            "display_order": 9,
+            "is_active": true
+          }
+        ]
+      },
+      {
+        "id": "artisan",
+        "title": "ARTISAN SELECTION",
+        "subtitle": "Specialty Nuts, Truffles & Kyoto Botanicals",
+        "card_variant": "translucent",
+        "bg_color": "",
+        "display_order": 3,
+        "is_active": true,
+        "items": [
+          {
+            "id": "pistachio-kunafa",
+            "collection_id": "artisan",
+            "name": "Pistachio Kunafa",
+            "description": "Crispy butter-toasted kataifi kunafa layered with emerald pistachio cream.",
+            "swatch_hex": "#789849",
+            "display_order": 1,
+            "is_active": true
+          },
+          {
+            "id": "persian-pistachio",
+            "collection_id": "artisan",
+            "name": "Persian Pistachio",
+            "description": "Rare aromatic Persian green pistachios with delicate floral undertones.",
+            "swatch_hex": "#5E8752",
+            "display_order": 2,
+            "is_active": true
+          },
+          {
+            "id": "kyoto-matcha",
+            "collection_id": "artisan",
+            "name": "Kyoto Matcha",
+            "description": "First-harvest ceremonial Uji green tea from Kyoto with deep umami sweetness.",
+            "swatch_hex": "#3E6333",
+            "display_order": 3,
+            "is_active": true
+          },
+          {
+            "id": "ferrero-rocher",
+            "collection_id": "artisan",
+            "name": "Ferrero Rocher",
+            "description": "Whole roasted hazelnuts, wafer crisp, and velvety chocolate praline.",
+            "swatch_hex": "#5E3A24",
+            "display_order": 4,
+            "is_active": true
+          },
+          {
+            "id": "raffaello-coconut",
+            "collection_id": "artisan",
+            "name": "Raffaello Coconut",
+            "description": "Silky white chocolate almond cream rolled in fine toasted coconut snow.",
+            "swatch_hex": "#E5DFD4",
+            "display_order": 5,
+            "is_active": true
+          }
+        ]
+      },
+      {
+        "id": "arabian",
+        "title": "THE ARABIAN COLLECTION",
+        "subtitle": "Middle Eastern Heritage, Karak & Date Delicacies",
+        "card_variant": "blue",
+        "bg_color": "#3B97CA",
+        "display_order": 4,
+        "is_active": true,
+        "items": [
+          {
+            "id": "bahrain-halwa",
+            "collection_id": "arabian",
+            "name": "Bahrain Halwa",
+            "description": "Warm spiced Bahraini halwa infused with saffron, cardamom, and toasted nuts.",
+            "swatch_hex": "#A64B2A",
+            "display_order": 1,
+            "is_active": true
+          },
+          {
+            "id": "omani-halwa",
+            "collection_id": "arabian",
+            "name": "Omani Halwa",
+            "description": "Traditional Gulf spices with rosewater, saffron, and caramelized cardamom.",
+            "swatch_hex": "#934E24",
+            "display_order": 2,
+            "is_active": true
+          },
+          {
+            "id": "emirati-karak",
+            "collection_id": "arabian",
+            "name": "Emirati Karak",
+            "description": "Velvety spiced chai cream brewed with cardamom, black tea, and evaporated milk.",
+            "swatch_hex": "#C48A5A",
+            "display_order": 3,
+            "is_active": true
+          },
+          {
+            "id": "dhibs-and-asal",
+            "collection_id": "arabian",
+            "name": "Dhibs & Asal",
+            "description": "Rich Emirati date syrup swirled with golden wildflower honey into silky cream.",
+            "swatch_hex": "#7A451D",
+            "display_order": 4,
+            "is_active": true
+          },
+          {
+            "id": "rose-pistachio",
+            "collection_id": "arabian",
+            "name": "Rose Pistachio",
+            "description": "Fragrant Damask rose cream studded with roasted green pistachio nibs.",
+            "swatch_hex": "#D97B93",
+            "display_order": 5,
+            "is_active": true
+          },
+          {
+            "id": "luqaimat-dhibs",
+            "collection_id": "arabian",
+            "name": "Luqaimat Dhibs",
+            "description": "Golden crispy dumpling-inspired cream glazed with aromatic date molasses and sesame.",
+            "swatch_hex": "#B56A24",
+            "display_order": 6,
+            "is_active": true
+          },
+          {
+            "id": "saudi-qahwa",
+            "collection_id": "arabian",
+            "name": "Saudi Qahwa",
+            "description": "Lightly roasted Arabic coffee infused with green cardamom and saffron threads.",
+            "swatch_hex": "#9A7B4F",
+            "display_order": 7,
+            "is_active": true
+          }
+        ]
+      },
+      {
+        "id": "desi",
+        "title": "DESI INSPIRATIONS",
+        "subtitle": "Royal Saffron, Aromatic Rose & Heritage Sweets",
+        "card_variant": "teal",
+        "bg_color": "#5CBEB3",
+        "display_order": 5,
+        "is_active": true,
+        "items": [
+          {
+            "id": "banarasi-paan",
+            "collection_id": "desi",
+            "name": "Banarasi Paan",
+            "description": "Fragrant sweet betel leaf infused with gulkand rose jam and exotic spices.",
+            "swatch_hex": "#306B48",
+            "display_order": 1,
+            "is_active": true
+          },
+          {
+            "id": "gulab-jamun",
+            "collection_id": "desi",
+            "name": "Gulab Jamun",
+            "description": "Warm cardamom-infused mawa cream with sweet rose syrup drizzle notes.",
+            "swatch_hex": "#8B4520",
+            "display_order": 2,
+            "is_active": true
+          },
+          {
+            "id": "kesar-pista-royale",
+            "collection_id": "desi",
+            "name": "Kesar Pista Royale",
+            "description": "Royal Kashmiri saffron strands steeped in rich cream with crushed pistachios.",
+            "swatch_hex": "#E28E14",
+            "display_order": 3,
+            "is_active": true
+          },
+          {
+            "id": "madras-filter-coffee",
+            "collection_id": "desi",
+            "name": "Madras Filter Coffee",
+            "description": "Authentic South Indian dark chicory roasted brew whipped into coffee cream.",
+            "swatch_hex": "#503322",
+            "display_order": 4,
+            "is_active": true
+          },
+          {
+            "id": "nawabi-falooda",
+            "collection_id": "desi",
+            "name": "Nawabi Falooda",
+            "description": "Silky rose-milk cream layered with sweet basil seed and royal kulfi notes.",
+            "swatch_hex": "#E882A4",
+            "display_order": 5,
+            "is_active": true
+          },
+          {
+            "id": "kashmiri-kahwa",
+            "collection_id": "desi",
+            "name": "Kashmiri Kahwa",
+            "description": "Aromatic green tea infused with saffron, cinnamon, cardamom, and crushed almonds.",
+            "swatch_hex": "#C9963B",
+            "display_order": 6,
+            "is_active": true
+          },
+          {
+            "id": "kerala-palada-payasam",
+            "collection_id": "desi",
+            "name": "Kerala Palada Payasam",
+            "description": "Slow-simmered caramelized milk pudding cream with delicate cardamom warmth.",
+            "swatch_hex": "#DFB88C",
+            "display_order": 7,
+            "is_active": true
+          }
+        ]
+      }
+    ],
     "ctaHeadingLine1": "LOVE TUMU? GET IN TOUCH AND EXPLORE BRINGING US TO YOUR REGION",
     "ctaHeadingLine2": "",
     "ctaDescription": ""

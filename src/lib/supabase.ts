@@ -45,6 +45,50 @@ export interface StoreLocation {
   display_order?: number;
 }
 
+export interface CreamFillingItem {
+  id?: string;
+  collection_id?: string;
+  name: string;
+  description?: string;
+  swatch_hex?: string;
+  display_order?: number;
+  is_active?: boolean;
+}
+
+export interface FillingCollection {
+  id: string;
+  title: string;
+  subtitle?: string;
+  card_variant?: "translucent" | "blue" | "teal";
+  bg_color?: string;
+  display_order?: number;
+  is_active?: boolean;
+  items: CreamFillingItem[];
+}
+
+export interface FaqDbItem {
+  id: string;
+  category: string;
+  question: string;
+  answer: string;
+  display_order?: number;
+  is_active?: boolean;
+}
+
+export interface InquiryItem {
+  id?: string;
+  type: "contact" | "franchise" | "catering";
+  name: string;
+  email?: string;
+  phone?: string;
+  company?: string;
+  location?: string;
+  interest_or_format?: string;
+  message?: string;
+  status?: "new" | "contacted" | "archived";
+  created_at?: string;
+}
+
 // Curated default initial data for seamless fallback
 export const DEFAULT_FLAVORS: Flavor[] = [
   {
@@ -338,5 +382,217 @@ export async function fetchAllLocationsAdmin(): Promise<StoreLocation[]> {
   } catch (err) {
     console.error("Failed to fetch admin locations:", err);
     return DEFAULT_LOCATIONS;
+  }
+}
+
+function slugifyId(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export async function fetchFillingCollections(): Promise<FillingCollection[] | null> {
+  if (!supabase) return null;
+
+  try {
+    const [{ data: cols, error: colErr }, { data: items, error: itemErr }] = await Promise.all([
+      supabase
+        .from("filling_collections")
+        .select("*")
+        .order("display_order", { ascending: true }),
+      supabase
+        .from("fillings")
+        .select("*")
+        .order("display_order", { ascending: true }),
+    ]);
+
+    if (colErr || itemErr || !cols || cols.length === 0) {
+      return null;
+    }
+
+    return cols
+      .filter((c: any) => c.is_active !== false)
+      .map((col: any) => ({
+        id: col.id,
+        title: col.title,
+        subtitle: col.subtitle || "",
+        card_variant: col.card_variant || "translucent",
+        bg_color: col.bg_color || "",
+        display_order: col.display_order,
+        is_active: col.is_active,
+        items: (items || [])
+          .filter((it: any) => it.collection_id === col.id && it.is_active !== false)
+          .map((it: any) => ({
+            id: it.id,
+            collection_id: it.collection_id,
+            name: it.name,
+            description: it.description || "",
+            swatch_hex: it.swatch_hex || "#FDE67B",
+            display_order: it.display_order,
+            is_active: it.is_active,
+          })),
+      }));
+  } catch (err) {
+    console.error("Failed to fetch filling collections from Supabase:", err);
+    return null;
+  }
+}
+
+export async function syncFillingCollectionsToSupabase(
+  collections: FillingCollection[]
+): Promise<{ ok: boolean; error?: string }> {
+  if (!supabase) return { ok: false, error: "Supabase not configured" };
+
+  try {
+    const colRows = collections.map((col, idx) => ({
+      id: col.id || slugifyId(col.title) || `col_${idx + 1}`,
+      title: col.title,
+      subtitle: col.subtitle || "",
+      card_variant:
+        col.card_variant ||
+        (col.id === "arabian" ? "blue" : col.id === "desi" || col.id === "indian" ? "teal" : "translucent"),
+      bg_color: col.bg_color || "",
+      display_order: idx + 1,
+      is_active: col.is_active !== false,
+      updated_at: new Date().toISOString(),
+    }));
+
+    const colIds = colRows.map((c) => c.id);
+
+    // Upsert collections
+    if (colRows.length > 0) {
+      const { error: colErr } = await supabase
+        .from("filling_collections")
+        .upsert(colRows, { onConflict: "id" });
+      if (colErr) return { ok: false, error: colErr.message };
+    }
+
+    // Remove collections that were deleted in CMS
+    const { data: existingCols } = await supabase.from("filling_collections").select("id");
+    if (existingCols) {
+      const removedColIds = existingCols.map((c: any) => c.id).filter((id: string) => !colIds.includes(id));
+      if (removedColIds.length > 0) {
+        await supabase.from("filling_collections").delete().in("id", removedColIds);
+      }
+    }
+
+    // Build filling rows with unique IDs
+    const usedIds = new Set<string>();
+    const fillingRows: any[] = [];
+    collections.forEach((col, colIdx) => {
+      const cid = colRows[colIdx].id;
+      (col.items || []).forEach((item, itemIdx) => {
+        let fid = item.id || slugifyId(item.name) || `${cid}_${itemIdx + 1}`;
+        if (usedIds.has(fid)) {
+          fid = `${cid}_${fid}_${itemIdx + 1}`;
+        }
+        usedIds.add(fid);
+        fillingRows.push({
+          id: fid,
+          collection_id: cid,
+          name: item.name,
+          description: item.description || "",
+          swatch_hex: item.swatch_hex || "#FDE67B",
+          display_order: itemIdx + 1,
+          is_active: item.is_active !== false,
+          updated_at: new Date().toISOString(),
+        });
+      });
+    });
+
+    if (fillingRows.length > 0) {
+      const { error: fillErr } = await supabase
+        .from("fillings")
+        .upsert(fillingRows, { onConflict: "id" });
+      if (fillErr) return { ok: false, error: fillErr.message };
+    }
+
+    const activeFillingIds = fillingRows.map((f) => f.id);
+    const { data: existingFillings } = await supabase.from("fillings").select("id");
+    if (existingFillings) {
+      const removedFillingIds = existingFillings
+        .map((f: any) => f.id)
+        .filter((id: string) => !activeFillingIds.includes(id));
+      if (removedFillingIds.length > 0) {
+        await supabase.from("fillings").delete().in("id", removedFillingIds);
+      }
+    }
+
+    return { ok: true };
+  } catch (err: any) {
+    return { ok: false, error: err?.message || "Failed to sync fillings" };
+  }
+}
+
+export async function fetchFaqs(): Promise<FaqDbItem[] | null> {
+  if (!supabase) return null;
+
+  try {
+    const { data, error } = await supabase
+      .from("faqs")
+      .select("*")
+      .eq("is_active", true)
+      .order("display_order", { ascending: true });
+
+    if (error || !data || data.length === 0) return null;
+    return data as FaqDbItem[];
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchAllFaqsAdmin(): Promise<FaqDbItem[] | null> {
+  if (!supabase) return null;
+
+  try {
+    const { data, error } = await supabase
+      .from("faqs")
+      .select("*")
+      .order("display_order", { ascending: true });
+
+    if (error || !data || data.length === 0) return null;
+    return data as FaqDbItem[];
+  } catch {
+    return null;
+  }
+}
+
+export async function submitInquiry(inquiry: InquiryItem): Promise<boolean> {
+  if (!supabase) return false;
+
+  try {
+    const { error } = await supabase.from("inquiries").insert({
+      type: inquiry.type,
+      name: inquiry.name,
+      email: inquiry.email || null,
+      phone: inquiry.phone || null,
+      company: inquiry.company || null,
+      location: inquiry.location || null,
+      interest_or_format: inquiry.interest_or_format || null,
+      message: inquiry.message || null,
+      status: "new",
+    });
+    return !error;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchInquiriesAdmin(): Promise<InquiryItem[]> {
+  if (!supabase) return [];
+
+  try {
+    const { data, error } = await supabase
+      .from("inquiries")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error || !data) return [];
+    return data as InquiryItem[];
+  } catch {
+    return [];
   }
 }

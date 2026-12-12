@@ -31,7 +31,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full h-screen min-h-[580px] sm:min-h-[640px] overflow-hidden flex items-center bg-[#6BE6EC]">
+    <section className="relative w-full h-[100dvh] min-h-[580px] sm:min-h-[640px] overflow-hidden flex items-center bg-[#6BE6EC]">
       {/* ─── FULL BACKGROUND IMAGE (EXACT FRAMING AS USER SCREENSHOT) ─── */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image

@@ -1,31 +1,34 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/cms";
 import FlavoursClient from "./FlavoursClient";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tumu.ae";
 
-export const metadata: Metadata = {
-  title: "Our Flavours | Japanese Cream Desserts & Matcha in UAE",
-  description:
-    "Explore TUMU's authentic Japanese cream desserts and matcha desserts in UAE. Handcrafted crispy cream-filled pastry sticks filled with Uji Matcha, Madagascar Vanilla, and Belgian Chocolate.",
-  keywords: [
-    "Japanese cream desserts",
-    "Matcha desserts UAE",
-    "Japanese desserts in UAE",
-    "Crispy cream-filled desserts",
-    "TUMU flavours",
-    "Dubai matcha pastry",
-    "Japanese sweet sticks Dubai",
-  ],
-  alternates: {
-    canonical: "/flavours",
-  },
-  openGraph: {
-    title: "Our Flavours | TUMU UAE - Japanese Cream & Matcha Desserts",
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("/flavours", {
+    title: "Our Flavours | Japanese Cream Desserts & Matcha in UAE",
     description:
-      "Handcrafted crispy cream-filled dessert sticks. Discover our signature Uji Matcha, Madagascar Vanilla, and specialty Japanese flavours in UAE.",
-    url: `${siteUrl}/flavours`,
-  },
-};
+      "Explore TUMU's authentic Japanese cream desserts and matcha desserts in UAE. Handcrafted crispy cream-filled pastry sticks filled with Uji Matcha, Madagascar Vanilla, and Belgian Chocolate.",
+    keywords: [
+      "Japanese cream desserts",
+      "Matcha desserts UAE",
+      "Japanese desserts in UAE",
+      "Crispy cream-filled desserts",
+      "TUMU flavours",
+      "Dubai matcha pastry",
+      "Japanese sweet sticks Dubai",
+    ],
+    alternates: {
+      canonical: "/flavours",
+    },
+    openGraph: {
+      title: "Our Flavours | TUMU UAE - Japanese Cream & Matcha Desserts",
+      description:
+        "Handcrafted crispy cream-filled dessert sticks. Discover our signature Uji Matcha, Madagascar Vanilla, and specialty Japanese flavours in UAE.",
+      url: `${siteUrl}/flavours`,
+    },
+  });
+}
 
 export default function FlavoursPage() {
   const flavoursSchema = {

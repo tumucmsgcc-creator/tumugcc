@@ -1,28 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Plus, Minus, HelpCircle, Sparkles, Store, Flame, Award } from "lucide-react";
-import { FAQ_ITEMS } from "@/data/faq";
+import { FAQ_ITEMS, FaqItem } from "@/data/faq";
+import { fetchFaqs } from "@/lib/supabase";
 
 export default function FaqClient() {
+  const [faqItems, setFaqItems] = useState<FaqItem[]>(FAQ_ITEMS);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
+  useEffect(() => {
+    let isMounted = true;
+    fetchFaqs().then((rows) => {
+      if (isMounted && rows && rows.length > 0) {
+        setFaqItems(rows);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const categories = [
     "ALL",
-    "Product & Concept",
-    "Ingredients & Dietary",
-    "Store Locations & Delivery",
-    "Franchise & Expansion",
+    ...Array.from(new Set(faqItems.map((item) => item.category).filter(Boolean))),
   ];
 
   const filteredItems =
     selectedCategory === "ALL"
-      ? FAQ_ITEMS
-      : FAQ_ITEMS.filter((item) => item.category === selectedCategory);
+      ? faqItems
+      : faqItems.filter((item) => item.category === selectedCategory);
 
   const toggleFaq = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);

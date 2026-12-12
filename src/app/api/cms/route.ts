@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { supabase } from "@/lib/supabase";
+import {
+  supabase,
+  fetchFillingCollections,
+  syncFillingCollectionsToSupabase,
+} from "@/lib/supabase";
 
 const seoFilePath = path.join(process.cwd(), "src/data/seoContent.json");
 const contentFilePath = path.join(process.cwd(), "src/data/siteContent.json");
@@ -21,7 +25,6 @@ export async function GET() {
       contentData = JSON.parse(contentRaw);
     }
 
-    // If Supabase is configured, prefer live CMS overrides from `cms_data` table if present
     if (supabase) {
       try {
         const { data } = await supabase
@@ -36,6 +39,54 @@ export async function GET() {
         }
       } catch {
         // Table may not exist yet; fall back to local JSON files
+      }
+
+      // Prefer live `seo_pages` table if populated
+      try {
+        const { data: seoRows, error: seoErr } = await supabase
+          .from("seo_pages")
+          .select("*")
+          .order("display_order", { ascending: true });
+        if (!seoErr && seoRows && seoRows.length > 0) {
+          seoData = {
+            pages: seoRows.map((r: any) => ({
+              id: r.id,
+              slug: r.slug,
+              name: r.name,
+              metaTitle: r.meta_title,
+              metaDescription: r.meta_description,
+              metaKeywords: r.meta_keywords || "",
+              canonicalUrl: r.canonical_url,
+              ogTitle: r.og_title || r.meta_title,
+              ogDescription: r.og_description || r.meta_description,
+              ogImage: r.og_image || "/images/tumu/hero_turquoise.png",
+              robots: r.robots || "index, follow",
+            })),
+          };
+        }
+      } catch {
+        // Table may not exist yet
+      }
+
+      // Prefer live `filling_collections` + `fillings` tables if populated
+      try {
+        const liveCollections = await fetchFillingCollections();
+        if (liveCollections && liveCollections.length > 0) {
+          const totalFillings = liveCollections.reduce(
+            (sum, col) => sum + (col.items?.length || 0),
+            0
+          );
+          contentData = {
+            ...contentData,
+            flavoursPage: {
+              ...(contentData?.flavoursPage || {}),
+              collections: liveCollections,
+              ...(totalFillings > 0 ? { creamCount: String(totalFillings) } : {}),
+            },
+          };
+        }
+      } catch {
+        // Table may not exist yet
       }
     }
 
@@ -70,17 +121,53 @@ export async function POST(request: Request) {
       // Read-only filesystem (e.g. Vercel)
     }
 
-    // 2. Persist to Supabase `cms_data` table if configured
+    // 2. Persist to Supabase tables if configured
     if (supabase) {
       try {
-        const rows: { key: string; value: any }[] = [];
-        if (seo) rows.push({ key: "seo", value: seo });
-        if (content) rows.push({ key: "content", value: content });
+        const rows: { key: string; value: any; updated_at: string }[] = [];
+        const now = new Date().toISOString();
+        if (seo) rows.push({ key: "seo", value: seo, updated_at: now });
+        if (content) rows.push({ key: "content", value: content, updated_at: now });
         if (rows.length > 0) {
           await supabase.from("cms_data").upsert(rows, { onConflict: "key" });
         }
       } catch {
         // Ignore if `cms_data` table is not created yet
+      }
+
+      // Sync normalized `seo_pages` table
+      if (seo?.pages && Array.isArray(seo.pages)) {
+        try {
+          const seoRows = seo.pages.map((p: any, idx: number) => ({
+            id: p.id,
+            slug: p.slug,
+            name: p.name,
+            meta_title: p.metaTitle || "",
+            meta_description: p.metaDescription || "",
+            meta_keywords: p.metaKeywords || "",
+            canonical_url: p.canonicalUrl || "",
+            og_title: p.ogTitle || "",
+            og_description: p.ogDescription || "",
+            og_image: p.ogImage || "/images/tumu/hero_turquoise.png",
+            robots: p.robots || "index, follow",
+            display_order: idx + 1,
+            updated_at: new Date().toISOString(),
+          }));
+          if (seoRows.length > 0) {
+            await supabase.from("seo_pages").upsert(seoRows, { onConflict: "id" });
+          }
+        } catch {
+          // Ignore if `seo_pages` table is not created yet
+        }
+      }
+
+      // Sync normalized `filling_collections` + `fillings` tables
+      if (content?.flavoursPage?.collections && Array.isArray(content.flavoursPage.collections)) {
+        try {
+          await syncFillingCollectionsToSupabase(content.flavoursPage.collections);
+        } catch {
+          // Ignore if filling tables are not created yet
+        }
       }
     }
 
@@ -96,4 +183,3 @@ export async function POST(request: Request) {
     );
   }
 }
-

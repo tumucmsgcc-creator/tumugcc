@@ -41,7 +41,7 @@ export default function RealIngredients() {
       </div>
 
       {/* Right Side Text Content (approx 38% width on desktop) */}
-      <div className="w-full lg:w-[38%] relative bg-[#F8F4EC] p-8 sm:p-12 lg:p-16 xl:p-20 flex flex-col justify-center items-start">
+      <div className="w-full lg:w-[38%] relative bg-[#F8F4EC] p-8 sm:p-12 lg:p-10 xl:p-16 2xl:p-20 flex flex-col justify-center items-start">
         
         {/* Eyebrow - Matching Hero font format */}
         <span className="font-heading text-[15px] xs:text-[17px] sm:text-lg lg:text-xl text-[#DB3E59] uppercase tracking-wide leading-tight mb-3 block">
@@ -49,7 +49,7 @@ export default function RealIngredients() {
         </span>
 
         {/* Main Heading - Matching Hero font format */}
-        <h2 className="font-black uppercase tracking-tight leading-[0.92] mb-6 text-[36px] xs:text-[40px] sm:text-[46px] lg:text-[clamp(3.4rem,6vw,5rem)]">
+        <h2 className="font-black uppercase tracking-tight leading-[0.92] mb-6 text-[36px] xs:text-[40px] sm:text-[46px] lg:text-[40px] xl:text-[56px] 2xl:text-[68px]">
           <span className="block text-[#162B3A]">{(real as any).headingLine1 || "UNIQUELY"}</span>
           <span className="block text-[#DB3E59]">{(real as any).headingLine2 || "DELICIOUS"}</span>
         </h2>

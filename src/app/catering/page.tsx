@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { submitInquiry } from "@/lib/supabase";
 import {
   Cake,
   Users,
@@ -24,8 +25,16 @@ export default function CateringPage() {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    await submitInquiry({
+      type: "catering",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      interest_or_format: formData.eventType,
+      message: formData.message,
+    });
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

@@ -6,6 +6,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getSiteContent } from "@/lib/cms";
+import { submitInquiry } from "@/lib/supabase";
 import {
   Phone,
   Mail,
@@ -76,8 +77,17 @@ export default function ContactPage() {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    await submitInquiry({
+      type: "contact",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      location: formData.location,
+      interest_or_format: formData.interest,
+      message: formData.message,
+    });
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

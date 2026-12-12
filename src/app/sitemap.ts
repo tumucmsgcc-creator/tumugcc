@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
-import { getSeoData } from "@/lib/cms";
+import { getLiveSeoData } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tumu.ae";
   const currentDate = new Date();
-  const seoData = getSeoData();
+  const seoData = await getLiveSeoData();
 
   return seoData.pages.map((p) => {
     const isHome = p.slug === "/";
