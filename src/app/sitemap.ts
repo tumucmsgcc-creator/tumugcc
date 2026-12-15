@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { getLiveSeoData } from "@/lib/cms";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tumu.ae";
   const currentDate = new Date();

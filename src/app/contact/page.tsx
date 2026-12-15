@@ -79,15 +79,31 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitInquiry({
-      type: "contact",
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      location: formData.location,
-      interest_or_format: formData.interest,
-      message: formData.message,
-    });
+    await Promise.all([
+      submitInquiry({
+        type: "contact",
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        location: formData.location,
+        interest_or_format: formData.interest,
+        message: formData.message,
+      }),
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "eb44cc26-35da-4430-9fb5-6ae06f0725d7",
+          subject: `TUMU Contact Inquiry: ${formData.interest}`,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          location: formData.location,
+          interest: formData.interest,
+          message: formData.message,
+        }),
+      }).catch(() => null),
+    ]);
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

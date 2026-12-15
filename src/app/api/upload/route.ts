@@ -3,6 +3,8 @@ import fs from "fs";
 import path from "path";
 import { supabase } from "@/lib/supabase";
 
+export const dynamic = "force-static";
+
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();

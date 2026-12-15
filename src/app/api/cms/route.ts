@@ -7,6 +7,8 @@ import {
   syncFillingCollectionsToSupabase,
 } from "@/lib/supabase";
 
+export const dynamic = "force-static";
+
 const seoFilePath = path.join(process.cwd(), "src/data/seoContent.json");
 const contentFilePath = path.join(process.cwd(), "src/data/siteContent.json");
 
@@ -90,11 +92,18 @@ export async function GET() {
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      seo: seoData,
-      content: contentData,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        seo: seoData,
+        content: contentData,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error: any) {
     console.error("Error reading CMS data:", error);
     return NextResponse.json(

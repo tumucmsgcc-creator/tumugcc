@@ -14,6 +14,8 @@ import {
   fetchAllLocationsAdmin,
   fetchAllFaqsAdmin,
   fetchInquiriesAdmin,
+  fetchFillingCollections,
+  syncFillingCollectionsToSupabase,
   extractFlavorHex,
   isLightHex,
 } from "@/lib/supabase";
@@ -150,20 +152,64 @@ export default function AdminPage() {
   const loadAllData = async () => {
     setLoading(true);
     try {
-      // 1. Fetch CMS content & SEO
-      try {
-        const res = await fetch("/api/cms");
-        if (res.ok) {
-          const cmsData = await res.json();
-          if (cmsData.seo?.pages?.length > 0) {
-            setSeoPages(cmsData.seo.pages);
+      // 1. Fetch CMS content & SEO directly from Supabase (works on static hosting)
+      if (supabase) {
+        try {
+          const [{ data: cmsRows }, { data: seoRows }, liveCollections] = await Promise.all([
+            supabase.from("cms_data").select("key, value").in("key", ["seo", "content"]),
+            supabase.from("seo_pages").select("*").order("display_order", { ascending: true }),
+            fetchFillingCollections(),
+          ]);
+
+          let nextContent: any = defaultSiteContent;
+          if (cmsRows && cmsRows.length > 0) {
+            for (const row of cmsRows) {
+              if (row.key === "seo" && row.value?.pages?.length > 0) {
+                setSeoPages(row.value.pages);
+              }
+              if (row.key === "content" && row.value) {
+                nextContent = row.value;
+              }
+            }
           }
-          if (cmsData.content && Object.keys(cmsData.content).length > 0) {
-            setSiteContent(cmsData.content);
+
+          if (seoRows && seoRows.length > 0) {
+            setSeoPages(
+              seoRows.map((r: any) => ({
+                id: r.id,
+                slug: r.slug,
+                name: r.name,
+                metaTitle: r.meta_title,
+                metaDescription: r.meta_description,
+                metaKeywords: r.meta_keywords || "",
+                canonicalUrl: r.canonical_url,
+                ogTitle: r.og_title || r.meta_title,
+                ogDescription: r.og_description || r.meta_description,
+                ogImage: r.og_image || "/images/tumu/hero_turquoise.png",
+                robots: r.robots || "index, follow",
+              }))
+            );
           }
+
+          if (liveCollections && liveCollections.length > 0) {
+            const totalFillings = liveCollections.reduce(
+              (sum, col) => sum + (col.items?.length || 0),
+              0
+            );
+            nextContent = {
+              ...nextContent,
+              flavoursPage: {
+                ...(nextContent?.flavoursPage || {}),
+                collections: liveCollections,
+                ...(totalFillings > 0 ? { creamCount: String(totalFillings) } : {}),
+              },
+            };
+          }
+
+          setSiteContent(nextContent);
+        } catch (e) {
+          console.warn("Could not load CMS from Supabase, using local defaults", e);
         }
-      } catch (e) {
-        console.warn("Could not load /api/cms, using local defaults", e);
       }
 
       // 2. Fetch flavors, locations, FAQs, and inquiries from Supabase/defaults
@@ -208,20 +254,52 @@ export default function AdminPage() {
   };
 
   // ─── SAVE CMS (SEO + CONTENT) ───
-  const saveCmsChanges = async () => {
+  const saveCmsChanges = async (overrideContent?: any) => {
     setSaving(true);
+    const contentToSave =
+      overrideContent && typeof overrideContent === "object" && !("nativeEvent" in overrideContent)
+        ? overrideContent
+        : siteContent;
     try {
-      const res = await fetch("/api/cms", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          seo: { pages: seoPages },
-          content: siteContent,
-        }),
-      });
+      if (supabase) {
+        const now = new Date().toISOString();
+        const { error: cmsErr } = await supabase.from("cms_data").upsert(
+          [
+            { key: "seo", value: { pages: seoPages }, updated_at: now },
+            { key: "content", value: contentToSave, updated_at: now },
+          ],
+          { onConflict: "key" }
+        );
 
-      if (res.ok) {
-        notify("All CMS content and SEO settings saved successfully!");
+        const seoRows = seoPages.map((p, idx) => ({
+          id: p.id,
+          slug: p.slug,
+          name: p.name,
+          meta_title: p.metaTitle || "",
+          meta_description: p.metaDescription || "",
+          meta_keywords: p.metaKeywords || "",
+          canonical_url: p.canonicalUrl || "",
+          og_title: p.ogTitle || "",
+          og_description: p.ogDescription || "",
+          og_image: p.ogImage || "/images/tumu/hero_turquoise.png",
+          robots: p.robots || "index, follow",
+          display_order: idx + 1,
+          updated_at: now,
+        }));
+
+        if (seoRows.length > 0) {
+          await supabase.from("seo_pages").upsert(seoRows, { onConflict: "id" });
+        }
+
+        if (contentToSave?.flavoursPage?.collections && Array.isArray(contentToSave.flavoursPage.collections)) {
+          await syncFillingCollectionsToSupabase(contentToSave.flavoursPage.collections);
+        }
+
+        if (cmsErr) {
+          notify("Error saving to Supabase: " + cmsErr.message);
+        } else {
+          notify("All CMS content and SEO settings saved to Supabase!");
+        }
       } else {
         notify("Saved locally in browser session.");
       }
@@ -392,16 +470,25 @@ export default function AdminPage() {
     if (!file) return;
     setUploadingImage(true);
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: form });
-      const data = await res.json();
-      if (data?.success && data.url) {
-        setFlavorForm((prev) => ({ ...prev, image: data.url }));
-        notify("Flavour image uploaded!");
-      } else {
-        notify(data?.message || "Failed to upload image");
+      if (supabase) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const storagePath = `uploads/${Date.now()}-${safeName}`;
+        const { error: uploadError } = await supabase.storage
+          .from("tumu-media")
+          .upload(storagePath, file, { contentType: file.type, upsert: false });
+
+        if (!uploadError) {
+          const { data: publicData } = supabase.storage
+            .from("tumu-media")
+            .getPublicUrl(storagePath);
+          if (publicData?.publicUrl) {
+            setFlavorForm((prev) => ({ ...prev, image: publicData.publicUrl }));
+            notify("Flavour image uploaded to Supabase!");
+            return;
+          }
+        }
       }
+      notify("Failed to upload image. Check Supabase Storage.");
     } catch (err) {
       console.error(err);
       notify("Image upload failed");
@@ -2550,12 +2637,7 @@ export default function AdminPage() {
                         },
                       };
                       setSiteContent(updatedContent);
-                      const res = await fetch("/api/cms", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ content: updatedContent }),
-                      });
-                      notify(res.ok ? "Cream fillings saved to Supabase & CMS!" : "Saved locally.");
+                      await saveCmsChanges(updatedContent);
                     }}
                     className="px-5 py-2.5 rounded-full bg-[#DB3E59] text-white text-xs font-black uppercase tracking-wider hover:bg-[#D81F51] transition-all cursor-pointer"
                   >

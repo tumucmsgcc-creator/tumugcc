@@ -181,15 +181,31 @@ export default function FranchisePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitInquiry({
-      type: "franchise",
-      name: formData.contactPerson,
-      company: formData.company,
-      phone: formData.contactNumber,
-      email: formData.email,
-      interest_or_format: formData.format,
-      message: formData.comments,
-    });
+    await Promise.all([
+      submitInquiry({
+        type: "franchise",
+        name: formData.contactPerson,
+        company: formData.company,
+        phone: formData.contactNumber,
+        email: formData.email,
+        interest_or_format: formData.format,
+        message: formData.comments,
+      }),
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: "9ba85f58-60b7-40ac-b93f-4f2084299a02",
+          subject: `TUMU Franchise Inquiry: ${formData.format}`,
+          name: formData.contactPerson,
+          company: formData.company,
+          phone: formData.contactNumber,
+          email: formData.email,
+          format: formData.format,
+          message: formData.comments,
+        }),
+      }).catch(() => null),
+    ]);
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
