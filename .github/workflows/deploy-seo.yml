@@ -26,10 +26,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://xmanpqpuxkrjbszfqrzv.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_pDl4BCENjjDoqEkrC2PEFQ_0YUR3sDj
           NEXT_PUBLIC_ADMIN_PIN: tumudubai123*
-          NEXT_PUBLIC_SITE_URL: https://tumu.ae
+          NEXT_PUBLIC_SITE_URL: https://tumuglobal.com
         run: npm run build
 
-      - name: Upload updated HTML & SEO files to Serverbyt
+      - name: Upload updated HTML, RSC payloads & _next chunks to Serverbyt
         env:
           SSH_KEY: ${{ secrets.SERVERBYT_SSH_KEY }}
         run: |
@@ -37,5 +37,7 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H ssh.serverbyt.in >> ~/.ssh/known_hosts
-          scp -i ~/.ssh/id_ed25519 out/*.html out/sitemap.xml out/robots.txt tumuglobal.com@ssh.serverbyt.in:public_html/
-
+          cd out
+          tar -czf /tmp/deploy-bundle.tar.gz --exclude='images' --exclude='videos' --exclude='frames' .
+          scp -i ~/.ssh/id_ed25519 /tmp/deploy-bundle.tar.gz tumuglobal.com@ssh.serverbyt.in:
+          ssh -i ~/.ssh/id_ed25519 tumuglobal.com@ssh.serverbyt.in "tar -xzf deploy-bundle.tar.gz -C public_html && rm -f deploy-bundle.tar.gz"
