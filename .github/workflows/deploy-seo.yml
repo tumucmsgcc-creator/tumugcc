@@ -19,7 +19,7 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build static site with latest Supabase SEO
         env:
@@ -38,3 +38,4 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H ssh.serverbyt.in >> ~/.ssh/known_hosts
           scp -i ~/.ssh/id_ed25519 out/*.html out/sitemap.xml out/robots.txt tumuglobal.com@ssh.serverbyt.in:public_html/
+
