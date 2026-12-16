@@ -1,0 +1,40 @@
+name: Sync SEO & Static HTML to Serverbyt
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Every hour
+  workflow_dispatch: # Allow manual run from GitHub Actions tab
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site with latest Supabase SEO
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://xmanpqpuxkrjbszfqrzv.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_pDl4BCENjjDoqEkrC2PEFQ_0YUR3sDj
+          NEXT_PUBLIC_ADMIN_PIN: tumudubai123*
+          NEXT_PUBLIC_SITE_URL: https://tumu.ae
+        run: npm run build
+
+      - name: Upload updated HTML & SEO files to Serverbyt
+        env:
+          SSH_KEY: ${{ secrets.SERVERBYT_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ssh.serverbyt.in >> ~/.ssh/known_hosts
+          scp -i ~/.ssh/id_ed25519 out/*.html out/sitemap.xml out/robots.txt tumuglobal.com@ssh.serverbyt.in:public_html/

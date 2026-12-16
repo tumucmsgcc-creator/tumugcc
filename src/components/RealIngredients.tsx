@@ -28,9 +28,9 @@ export default function RealIngredients() {
   };
 
   return (
-    <section className="relative w-full bg-[#F5A8B8] overflow-hidden flex items-center min-h-[540px] sm:min-h-[640px] lg:min-h-[100dvh]">
-      {/* Full-bleed Background Image */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+    <section className="relative w-full bg-[#F8F4EC] sm:bg-[#F5A8B8] overflow-hidden flex flex-col sm:flex-row sm:items-center sm:min-h-[640px] lg:min-h-[100dvh]">
+      {/* Mobile: Stacked Top Image | Tablet/Desktop: Full-bleed Background Image */}
+      <div className="relative w-full h-[380px] sm:h-auto sm:absolute sm:inset-0 z-0 pointer-events-none shrink-0">
         <Image
           src="/images/tumu/real_ingredients_clean.jpg"
           alt="Real Ingredients - Strawberry TUMU explosion"
@@ -41,9 +41,9 @@ export default function RealIngredients() {
         />
       </div>
 
-      {/* Right-aligned Text Content directly on the plain pink right side */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-8 xl:px-12 flex justify-end py-16 sm:py-20">
-        <div className="w-full max-w-[280px] sm:max-w-[340px] lg:w-[32%] lg:max-w-[380px] flex flex-col justify-center items-start">
+      {/* Mobile: Cream Panel Below | Tablet/Desktop: Right-aligned Text directly on Pink */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-8 py-12 sm:py-20 sm:px-12 lg:px-8 xl:px-12 flex justify-start sm:justify-end bg-[#F8F4EC] sm:bg-transparent">
+        <div className="w-full sm:max-w-[340px] lg:w-[32%] lg:max-w-[380px] flex flex-col justify-center items-start">
           {/* Eyebrow - Matching Hero font format */}
           <span className="font-heading text-[15px] xs:text-[17px] sm:text-lg lg:text-xl text-[#DB3E59] uppercase tracking-wide leading-tight mb-3 block">
             {real.eyebrow || "JUST 3 STEPS"}
