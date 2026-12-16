@@ -1,0 +1,27 @@
+Options -Indexes -MultiViews
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Legacy route redirects
+  RewriteRule ^flavors/?$ /flavours [L,R=301]
+  RewriteRule ^story/?$ /our-story [L,R=301]
+  RewriteRule ^process/?$ /our-story [L,R=301]
+  RewriteRule ^find-us/?$ /locations [L,R=301]
+  RewriteRule ^faqs/?$ /faq [L,R=301]
+
+  # Serve clean Next.js static export URLs for both /page and /page/
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|gif|svg|ico|mp4|woff|woff2|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
