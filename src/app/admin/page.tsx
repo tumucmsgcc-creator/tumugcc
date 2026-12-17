@@ -1243,6 +1243,19 @@ export default function AdminPage() {
                 />
               </div>
 
+              <div>
+                <label className="block text-xs font-black uppercase tracking-wider text-[#162B3A] mb-1.5">
+                  TikTok Profile URL
+                </label>
+                <input
+                  type="url"
+                  value={siteContent.general?.tiktokUrl || ""}
+                  onChange={(e) => updateGeneralField("tiktokUrl", e.target.value)}
+                  placeholder="https://tiktok.com/@tumu_uae"
+                  className="w-full px-4 py-3 rounded-2xl bg-[#FAF4E7] border border-black/10 text-sm font-mono text-[#162B3A] focus:outline-none focus:border-[#DB3E59]"
+                />
+              </div>
+
               <div className="md:col-span-2">
                 <label className="block text-xs font-black uppercase tracking-wider text-[#162B3A] mb-1.5">
                   Brand Description (Footer)
