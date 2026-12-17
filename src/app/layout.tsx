@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 import Preloader from "@/components/Preloader";
 import CookieBanner from "@/components/CookieBanner";
@@ -179,6 +180,15 @@ export default function RootLayout({
       className={`${openSans.variable} ${titanOne.variable} ${sughoiy.variable} antialiased`}
     >
       <head>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WJNTKDW8"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
