@@ -99,7 +99,8 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/images/tumu-logo-final.png",
+    shortcut: "/images/tumu-logo-final.png",
     apple: "/images/tumu-logo-final.png",
   },
 };
